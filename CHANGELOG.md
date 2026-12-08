@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.1.6] - 2026-12-08
+
+### English
+
+- Series-consistency cleanup (no behaviour change): CHANGELOG entries now use the series standard form (`### English` followed by `### 日本語`), recorded in AGENTS.md, and `scripts/update-version.js` generates that form. Added `scripts/check-readme-anchors.js` and wired it into `npm run lint`, matching the other extensions in the series. The icon is already 512px, and the Restricted Mode / virtual workspace declarations and `engines` (`^1.90.0`) already match the series standard.
+
+### 日本語
+
+- シリーズ不統一の是正です（挙動は不変）。CHANGELOG の新規エントリをシリーズ標準形（`### English` → `### 日本語`）に統一し、AGENTS.md に規約を明記、`scripts/update-version.js` の生成雛形も標準形にしました。あわせて `scripts/check-readme-anchors.js` を追加し、`npm run lint` に配線しました。アイコンは既に512pxで、制限モード／仮想ワークスペースの宣言と `engines`（`^1.90.0`）も既にシリーズ標準どおりです。
+
 ## [1.1.5] - 2026-12-08
 
 - Documentation only (no behaviour change): replaced the README badges with the VS Code edition set — Version / Marketplace / Open VSX / GitHub release, in that order — matching the other VS Code extensions in the series. The License and Privacy badges from 1.1.4 are removed; the privacy sections and their table-of-contents anchors are unchanged.
