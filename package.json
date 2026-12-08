@@ -1,8 +1,8 @@
 {
   "activationEvents": [
     "onStartupFinished",
-    "onCommand:glyphMark.refresh",
-    "onCommand:glyphMark.manageMarks"
+    "onCommand:glyphmark.refresh",
+    "onCommand:glyphmark.manageMarks"
   ],
   "bugs": {
     "url": "https://github.com/masanori-satake/GlyphMark-Solo/issues"
@@ -13,13 +13,13 @@
   "contributes": {
     "commands": [
       {
-        "command": "glyphMark.manageMarks",
+        "command": "glyphmark.manageMarks",
         "category": "GlyphMark",
         "icon": "$(symbol-character)",
         "title": "%command.manageMarks.title%"
       },
       {
-        "command": "glyphMark.refresh",
+        "command": "glyphmark.refresh",
         "category": "GlyphMark",
         "icon": "$(refresh)",
         "title": "%command.refresh.title%"
@@ -27,12 +27,12 @@
     ],
     "configuration": {
       "properties": {
-        "glyphMark.folderBadges": {
+        "glyphmark.folderBadges": {
           "default": true,
           "description": "%config.folderBadges.description%",
           "type": "boolean"
         },
-        "glyphMark.marks": {
+        "glyphmark.marks": {
           "default": [],
           "description": "%config.marks.description%",
           "items": {
@@ -92,7 +92,7 @@
           "maxItems": 200,
           "type": "array"
         },
-        "glyphMark.paletteStyle": {
+        "glyphmark.paletteStyle": {
           "default": "symbol",
           "description": "%config.paletteStyle.description%",
           "enum": [
@@ -111,9 +111,9 @@
   },
   "capabilities": {
     "untrustedWorkspaces": {
-      "description": "In Restricted Mode the extension does not run git in the workspace and ignores workspace-folder values of glyphMark.marks; marks from user settings and file times/sizes still work.",
+      "description": "In Restricted Mode the extension does not run git in the workspace and ignores workspace-folder values of glyphmark.marks; marks from user settings and file times/sizes still work.",
       "restrictedConfigurations": [
-        "glyphMark.marks"
+        "glyphmark.marks"
       ],
       "supported": "limited"
     },
@@ -155,5 +155,5 @@
     "check-readme-anchors": "node scripts/check-readme-anchors.js",
     "lint": "npm run check-readme-anchors"
   },
-  "version": "1.1.6"
+  "version": "1.2.0"
 }

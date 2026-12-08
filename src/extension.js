@@ -143,7 +143,7 @@ function rebuildMatches() {
   const now = Date.now();
   const decorations = new Map();
   const counts = state.marks.map(() => 0);
-  const folderBadges = vscode.workspace.getConfiguration('glyphMark').get('folderBadges', true);
+  const folderBadges = vscode.workspace.getConfiguration('glyphmark').get('folderBadges', true);
 
   for (const data of state.folders.values()) {
     const fileMatches = new Map();
@@ -211,7 +211,7 @@ async function recollectAll() {
 }
 
 function loadMarks() {
-  const raw = vscode.workspace.getConfiguration('glyphMark').get('marks', []);
+  const raw = vscode.workspace.getConfiguration('glyphmark').get('marks', []);
   const { marks, errors } = core.validateMarks(raw);
   state.marks = marks;
   state.errors = errors;
@@ -241,7 +241,7 @@ let extensionUri = null;
 
 function sendManagerState() {
   if (!managerPanel || !state) return;
-  const inspect = vscode.workspace.getConfiguration('glyphMark').inspect('marks');
+  const inspect = vscode.workspace.getConfiguration('glyphmark').inspect('marks');
   const target = inspect && inspect.workspaceValue !== undefined ? 'workspace' : 'user';
   // Align match counts to the raw setting entries the form displays.
   // Build the normalized-mark lookup once: matching raw entries against
@@ -254,7 +254,7 @@ function sendManagerState() {
     const idx = indexByKey.get(JSON.stringify(single.marks[0]));
     return idx !== undefined ? state.counts[idx] || 0 : null;
   });
-  const styleRaw = vscode.workspace.getConfiguration('glyphMark').get('paletteStyle', core.DEFAULT_PALETTE_STYLE);
+  const styleRaw = vscode.workspace.getConfiguration('glyphmark').get('paletteStyle', core.DEFAULT_PALETTE_STYLE);
   const paletteStyle = core.PALETTE_STYLES.includes(styleRaw) ? styleRaw : core.DEFAULT_PALETTE_STYLE;
   managerPanel.webview.postMessage({
     type: 'state',
@@ -279,7 +279,7 @@ function openManager(context) {
     return;
   }
   managerPanel = vscode.window.createWebviewPanel(
-    'glyphMarkManager',
+    'glyphmarkManager',
     STR.editAssignments,
     vscode.ViewColumn.Active,
     {
@@ -297,7 +297,7 @@ function openManager(context) {
     if (msg.type === 'ready') {
       sendManagerState();
     } else if (msg.type === 'paletteStyle' && core.PALETTE_STYLES.includes(msg.style)) {
-      await vscode.workspace.getConfiguration('glyphMark').update('paletteStyle', msg.style, vscode.ConfigurationTarget.Global);
+      await vscode.workspace.getConfiguration('glyphmark').update('paletteStyle', msg.style, vscode.ConfigurationTarget.Global);
     } else if (msg.type === 'save' && Array.isArray(msg.marks)) {
       // Re-validate on the host side: the form checks its own input, but
       // what gets persisted must not depend on the sender being our form.
@@ -312,7 +312,7 @@ function openManager(context) {
         msg.target === 'workspace' && (vscode.workspace.workspaceFolders || []).length
           ? vscode.ConfigurationTarget.Workspace
           : vscode.ConfigurationTarget.Global;
-      await vscode.workspace.getConfiguration('glyphMark').update('marks', marks, target);
+      await vscode.workspace.getConfiguration('glyphmark').update('marks', marks, target);
       // The configuration change event reloads marks and rebuilds decorations;
       // the refreshed state is pushed back to the form from rebuildMatches().
     }
@@ -326,13 +326,13 @@ function activate(context) {
 
   context.subscriptions.push(
     vscode.window.registerFileDecorationProvider(provider),
-    vscode.commands.registerCommand('glyphMark.refresh', async () => {
+    vscode.commands.registerCommand('glyphmark.refresh', async () => {
       await recollectAll();
       vscode.window.showInformationMessage(STR.refreshed);
     }),
-    vscode.commands.registerCommand('glyphMark.manageMarks', () => openManager(context)),
+    vscode.commands.registerCommand('glyphmark.manageMarks', () => openManager(context)),
     vscode.workspace.onDidChangeConfiguration((e) => {
-      if (e.affectsConfiguration('glyphMark')) {
+      if (e.affectsConfiguration('glyphmark')) {
         loadMarks();
         // Marks were added while collection was skipped (no marks at
         // activation): start collecting now. Otherwise the already

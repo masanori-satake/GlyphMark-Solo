@@ -137,7 +137,7 @@ function parseGitLog(text) {
   return stats;
 }
 
-// Validate the raw glyphMark.marks setting. Returns { marks, errors } where
+// Validate the raw glyphmark.marks setting. Returns { marks, errors } where
 // marks are normalized, kept in list order (the list order is the priority
 // order), and errors describe dropped entries.
 function validateMarks(raw) {
@@ -145,12 +145,12 @@ function validateMarks(raw) {
   const errors = [];
   if (raw === undefined || raw === null) return { marks, errors };
   if (!Array.isArray(raw)) {
-    errors.push('glyphMark.marks must be an array');
+    errors.push('glyphmark.marks must be an array');
     return { marks, errors };
   }
   let entries = raw;
   if (raw.length > MAX_MARKS) {
-    errors.push(`glyphMark.marks must have ${MAX_MARKS} entries or fewer`);
+    errors.push(`glyphmark.marks must have ${MAX_MARKS} entries or fewer`);
     entries = raw.slice(0, MAX_MARKS);
   }
   entries.forEach((entry, index) => {

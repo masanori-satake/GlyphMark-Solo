@@ -1,6 +1,6 @@
 # GlyphMark-Solo
 
-[![Version](https://img.shields.io/badge/version-v1.1.6-blue.svg)](package.json)
+[![Version](https://img.shields.io/badge/version-v1.2.0-blue.svg)](package.json)
 [![Visual Studio Marketplace](https://vsmarketplacebadges.dev/version/masanori-satake.glyphmark-solo.svg?label=Marketplace&color=blue)](https://marketplace.visualstudio.com/items?itemName=masanori-satake.glyphmark-solo)
 [![Open VSX](https://img.shields.io/open-vsx/v/masanori-satake/glyphmark-solo?label=Open%20VSX)](https://open-vsx.org/extension/masanori-satake/glyphmark-solo)
 [![GitHub release (latest by date)](https://img.shields.io/github/v/release/masanori-satake/GlyphMark-Solo)](https://github.com/masanori-satake/GlyphMark-Solo/releases)
@@ -89,19 +89,19 @@ Updates are delivered through the same channel you installed from.
 | Path contains text | relative path contains a string (repeatable) |
 | Large file | size at least N KB |
 
-When several items match, the badge shows the first one in list order — the list order is the priority order, and the assignment form reorders rows by drag & drop; the tooltip lists every match with its evidence (for example `✦ Created recently — created 5d ago`). A folder carries the highest-priority mark found inside it, with counts in its tooltip (`◆ Path contains text — 12 inside`). Toggle folder marks with `glyphMark.folderBadges`.
+When several items match, the badge shows the first one in list order — the list order is the priority order, and the assignment form reorders rows by drag & drop; the tooltip lists every match with its evidence (for example `✦ Created recently — created 5d ago`). A folder carries the highest-priority mark found inside it, with counts in its tooltip (`◆ Path contains text — 12 inside`). Toggle folder marks with `glyphmark.folderBadges`.
 
 ---
 
 <a id="en-assigning-marks"></a>
 ### 🚀 Assigning Marks
 
-Run **GlyphMark: Edit Mark Assignments** from the Command Palette. The one-screen form lists the catalog; click a mark cell to open the glyph palette (or type any 1–2 character glyph), adjust the parameters, and save to your user settings or the workspace settings (handy for sharing a legend with your team). The palette opens on monochrome symbols drawn in the editor's UI font, so marks sit quietly next to Git's letter badges; a Symbols / Emoji toggle in the palette switches to colour emoji instead (setting `glyphMark.paletteStyle`, default `symbol`).
+Run **GlyphMark: Edit Mark Assignments** from the Command Palette. The one-screen form lists the catalog; click a mark cell to open the glyph palette (or type any 1–2 character glyph), adjust the parameters, and save to your user settings or the workspace settings (handy for sharing a legend with your team). The palette opens on monochrome symbols drawn in the editor's UI font, so marks sit quietly next to Git's letter badges; a Symbols / Emoji toggle in the palette switches to colour emoji instead (setting `glyphmark.paletteStyle`, default `symbol`).
 
-The same assignments live in settings as `glyphMark.marks`, so you can also edit them as JSON:
+The same assignments live in settings as `glyphmark.marks`, so you can also edit them as JSON:
 
 ```jsonc
-"glyphMark.marks": [
+"glyphmark.marks": [
   { "item": "createdRecent", "glyph": "✦", "days": 30 },
   { "item": "updatedFrequently", "glyph": "↻", "days": 90, "minCount": 10 },
   { "item": "pathContains", "glyph": "◆", "text": "docs/" }
@@ -127,9 +127,9 @@ Run **GlyphMark: Recalculate Marks** after big history changes; commits and chec
 
 | Setting | Default | Description |
 |---|---|---|
-| `glyphMark.marks` | `[]` | Mark assignments: a list of catalog items with a chosen glyph. Items without an entry do nothing. The list order is the priority order. |
-| `glyphMark.folderBadges` | `true` | Show aggregated marks on folders (a folder carries the highest-priority mark found inside it). |
-| `glyphMark.paletteStyle` | `symbol` | Glyph palette shown first in the assignment form: monochrome symbols (`symbol`) or colour emoji (`emoji`). This only switches the picker palette — marks already assigned do not change. |
+| `glyphmark.marks` | `[]` | Mark assignments: a list of catalog items with a chosen glyph. Items without an entry do nothing. The list order is the priority order. |
+| `glyphmark.folderBadges` | `true` | Show aggregated marks on folders (a folder carries the highest-priority mark found inside it). |
+| `glyphmark.paletteStyle` | `symbol` | Glyph palette shown first in the assignment form: monochrome symbols (`symbol`) or colour emoji (`emoji`). This only switches the picker palette — marks already assigned do not change. |
 
 ---
 
@@ -138,7 +138,7 @@ Run **GlyphMark: Recalculate Marks** after big history changes; commits and chec
 
 - **VS Code**: `v1.90.0` or later.
 - Git-based items read the workspace's git history; in folders without git, time-based items fall back to file modification times (see Notes).
-- Virtual workspaces are not supported (the extension reads local git history and file stats). In Restricted Mode, the extension does not run git in the workspace and ignores workspace-folder values of `glyphMark.marks`; marks from user settings and file times/sizes still work.
+- Virtual workspaces are not supported (the extension reads local git history and file stats). In Restricted Mode, the extension does not run git in the workspace and ignores workspace-folder values of `glyphmark.marks`; marks from user settings and file times/sizes still work.
 
 ---
 
@@ -154,7 +154,7 @@ Run **GlyphMark: Recalculate Marks** after big history changes; commits and chec
 <a id="en-privacy"></a>
 ### 🔒 Data Storage & Privacy
 
-Everything happens locally. The extension reads only git history and file stats, plus your `glyphMark.*` settings; assignments are stored in the user or workspace settings you choose when saving. There is no tracking, no network access, and zero runtime dependencies.
+Everything happens locally. The extension reads only git history and file stats, plus your `glyphmark.*` settings; assignments are stored in the user or workspace settings you choose when saving. There is no tracking, no network access, and zero runtime dependencies.
 
 ---
 
@@ -257,19 +257,19 @@ npm run package      # build the VSIX (runs the version check first)
 | パスに文字を含む | 相対パスに文字列を含む（複数行可） |
 | サイズが大きい | サイズが N KB 以上 |
 
-複数項目に一致した場合、バッヂは並び順で最初の1つになります。並び順がそのまま優先順位で、割り当てフォームでは行をドラッグ＆ドロップで並び替えられます。ツールチップに一致した全項目と根拠（例：`✦ 新しく作られた — 作成 5日前`）が並びます。フォルダには配下の最優先マークが付き、件数はツールチップに出ます（`◆ パスに文字を含む — 配下に 12 件`）。フォルダのマークは `glyphMark.folderBadges` で切り替えます。
+複数項目に一致した場合、バッヂは並び順で最初の1つになります。並び順がそのまま優先順位で、割り当てフォームでは行をドラッグ＆ドロップで並び替えられます。ツールチップに一致した全項目と根拠（例：`✦ 新しく作られた — 作成 5日前`）が並びます。フォルダには配下の最優先マークが付き、件数はツールチップに出ます（`◆ パスに文字を含む — 配下に 12 件`）。フォルダのマークは `glyphmark.folderBadges` で切り替えます。
 
 ---
 
 <a id="ja-assigning-marks"></a>
 ### 🚀 マークの割り当て
 
-コマンドパレットから **GlyphMark: マーク割り当てを編集** を開きます。一画面のフォームにカタログが並ぶので、マークのセルをクリックしてグリフパレットから選ぶ（または1〜2文字の任意のグリフを入力する）、パラメータを調整する、保存先（ユーザー設定／ワークスペース設定。チームで凡例を共有するならワークスペース側）を選んで保存します。パレットは、エディタの UI フォントで単色に描かれるシンボルから開きます。Git の文字バッヂの隣でも浮きません。カラーの絵文字が好みなら、パレット内の「シンボル／絵文字」切り替えで変更できます（設定 `glyphMark.paletteStyle`、既定は `symbol`）。
+コマンドパレットから **GlyphMark: マーク割り当てを編集** を開きます。一画面のフォームにカタログが並ぶので、マークのセルをクリックしてグリフパレットから選ぶ（または1〜2文字の任意のグリフを入力する）、パラメータを調整する、保存先（ユーザー設定／ワークスペース設定。チームで凡例を共有するならワークスペース側）を選んで保存します。パレットは、エディタの UI フォントで単色に描かれるシンボルから開きます。Git の文字バッヂの隣でも浮きません。カラーの絵文字が好みなら、パレット内の「シンボル／絵文字」切り替えで変更できます（設定 `glyphmark.paletteStyle`、既定は `symbol`）。
 
-割り当ては設定 `glyphMark.marks` にも同じ形で残るので、JSON で直接編集することもできます。
+割り当ては設定 `glyphmark.marks` にも同じ形で残るので、JSON で直接編集することもできます。
 
 ```jsonc
-"glyphMark.marks": [
+"glyphmark.marks": [
   { "item": "createdRecent", "glyph": "✦", "days": 30 },
   { "item": "updatedFrequently", "glyph": "↻", "days": 90, "minCount": 10 },
   { "item": "pathContains", "glyph": "◆", "text": "docs/" }
@@ -295,9 +295,9 @@ npm run package      # build the VSIX (runs the version check first)
 
 | 設定 | 既定値 | 説明 |
 |---|---|---|
-| `glyphMark.marks` | `[]` | マーク割り当て：項目カタログへのグリフの割り当て一覧。項目にエントリがなければ何もしません。並び順がそのまま優先順位です。 |
-| `glyphMark.folderBadges` | `true` | フォルダにも集約したマークを表示します（フォルダには、配下で見つかった最優先のマークが付きます）。 |
-| `glyphMark.paletteStyle` | `symbol` | 割り当てフォームで最初に表示するグリフパレットです。単色のシンボル（`symbol`）かカラーの絵文字（`emoji`）かを選びます。切り替わるのは選択パレットだけで、割り当て済みのマークは変わりません。 |
+| `glyphmark.marks` | `[]` | マーク割り当て：項目カタログへのグリフの割り当て一覧。項目にエントリがなければ何もしません。並び順がそのまま優先順位です。 |
+| `glyphmark.folderBadges` | `true` | フォルダにも集約したマークを表示します（フォルダには、配下で見つかった最優先のマークが付きます）。 |
+| `glyphmark.paletteStyle` | `symbol` | 割り当てフォームで最初に表示するグリフパレットです。単色のシンボル（`symbol`）かカラーの絵文字（`emoji`）かを選びます。切り替わるのは選択パレットだけで、割り当て済みのマークは変わりません。 |
 
 ---
 
@@ -306,7 +306,7 @@ npm run package      # build the VSIX (runs the version check first)
 
 - **VS Code**: `v1.90.0` 以降。
 - git 由来の項目はワークスペースの git 履歴を読みます。git のないフォルダでは、時間系の項目はファイルの更新日時で代替します（「注意」を参照）。
-- 仮想ワークスペースは未対応です（ローカルの git 履歴とファイル情報を読むため）。制限モードでは、ワークスペース内で git を実行せず、`glyphMark.marks` のワークスペース設定値を採用しません。ユーザー設定のマークと、更新日時・サイズの項目は引き続き動きます。
+- 仮想ワークスペースは未対応です（ローカルの git 履歴とファイル情報を読むため）。制限モードでは、ワークスペース内で git を実行せず、`glyphmark.marks` のワークスペース設定値を採用しません。ユーザー設定のマークと、更新日時・サイズの項目は引き続き動きます。
 
 ---
 
@@ -322,7 +322,7 @@ npm run package      # build the VSIX (runs the version check first)
 <a id="ja-privacy"></a>
 ### 🔒 データの保存とプライバシー
 
-すべてローカルで完結します。読むのは git 履歴とファイル情報、それに `glyphMark.*` 設定だけです。割り当ては、保存時に選んだユーザー設定／ワークスペース設定に保存されます。トラッキングなし、ネットワークなし、実行時依存ゼロです。
+すべてローカルで完結します。読むのは git 履歴とファイル情報、それに `glyphmark.*` 設定だけです。割り当ては、保存時に選んだユーザー設定／ワークスペース設定に保存されます。トラッキングなし、ネットワークなし、実行時依存ゼロです。
 
 ---
 
