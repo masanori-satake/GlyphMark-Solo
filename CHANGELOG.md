@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.4] - 2026-12-08
+
+- Documentation only (no behaviour change): rewrote the README in the series standard form — four badges (Version / Marketplace / License / Privacy), a language switch, a single H1, and the full English text followed by the full Japanese text with the same sections (key features, installation, catalog, assigning marks, commands, settings, requirements, notes, privacy, developer documentation, license). The update memo line at the top of the old README was removed; its content (the 1.1.3 hardening) is already recorded in the 1.1.3 entry below.
+
+---
+
+- ドキュメントのみの変更です（挙動は不変）：README をシリーズ標準形式に書き直しました。バッヂ4点（Version / Marketplace / License / Privacy）、言語切替、H1×1、英語全文→日本語全文の同節構成（主な機能、インストール、項目カタログ、マークの割り当て、コマンド、設定、動作環境、注意、プライバシー、開発者向けドキュメント、ライセンス）。旧 README 冒頭の更新メモ行は削除しました。その内容（1.1.3 の堅牢化）は下の 1.1.3 項目に既に記録されています。
+
 ## [1.1.3] - 2026-11-22
 
 - Hardening (security/reliability audit, no behaviour change for valid settings): numeric mark parameters now have upper bounds in validation and in the `glyphMark.marks` settings schema alike (`days` ≤ 36500, `kb` ≤ 1048576, `minCount` ≤ 10000), so an extreme value can no longer overflow and make an item match every file. The marks list is capped at 200 entries and the `text` parameter at 200 characters.
