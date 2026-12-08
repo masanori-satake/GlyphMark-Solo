@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.5] - 2026-12-08
+
+- Documentation only (no behaviour change): replaced the README badges with the VS Code edition set — Version / Marketplace / Open VSX / GitHub release, in that order — matching the other VS Code extensions in the series. The License and Privacy badges from 1.1.4 are removed; the privacy sections and their table-of-contents anchors are unchanged.
+
+---
+
+- ドキュメントのみの変更です（挙動は不変）：README のバッヂを VS Code 編の型（Version / Marketplace / Open VSX / GitHub release、この順）に差し替え、シリーズの他の VS Code 拡張と揃えました。1.1.4 で付けた License / Privacy バッヂは外しました。プライバシー節と目次アンカーはそのままです。
+
 ## [1.1.4] - 2026-12-08
 
 - Documentation only (no behaviour change): rewrote the README in the series standard form — four badges (Version / Marketplace / License / Privacy), a language switch, a single H1, and the full English text followed by the full Japanese text with the same sections (key features, installation, catalog, assigning marks, commands, settings, requirements, notes, privacy, developer documentation, license). The update memo line at the top of the old README was removed; its content (the 1.1.3 hardening) is already recorded in the 1.1.3 entry below.

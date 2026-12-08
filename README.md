@@ -1,9 +1,9 @@
 # GlyphMark-Solo
 
-[![Version](https://img.shields.io/badge/version-v1.1.4-blue.svg)](package.json)
+[![Version](https://img.shields.io/badge/version-v1.1.5-blue.svg)](package.json)
 [![Visual Studio Marketplace](https://vsmarketplacebadges.dev/version/masanori-satake.glyphmark-solo.svg?label=Marketplace&color=blue)](https://marketplace.visualstudio.com/items?itemName=masanori-satake.glyphmark-solo)
-[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Privacy: 100% Local](https://img.shields.io/badge/Privacy-100%25%20Local-brightgreen)](#en-privacy)
+[![Open VSX](https://img.shields.io/open-vsx/v/masanori-satake/glyphmark-solo?label=Open%20VSX)](https://open-vsx.org/extension/masanori-satake/glyphmark-solo)
+[![GitHub release (latest by date)](https://img.shields.io/github/v/release/masanori-satake/GlyphMark-Solo)](https://github.com/masanori-satake/GlyphMark-Solo/releases)
 
 <p align="center">
   <strong>Language / 言語:</strong> <a href="#english">English</a> | <a href="#japanese">日本語</a>
