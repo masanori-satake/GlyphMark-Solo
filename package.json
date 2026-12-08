@@ -151,7 +151,9 @@
     "package": "npm run check-version && npx @vscode/vsce package",
     "test": "node --test test/*.test.js",
     "update-version": "node scripts/update-version.js",
-    "vscode:prepublish": "npm run check && npm test"
+    "vscode:prepublish": "npm run check && npm test",
+    "check-readme-anchors": "node scripts/check-readme-anchors.js",
+    "lint": "npm run check-readme-anchors"
   },
-  "version": "1.1.5"
+  "version": "1.1.6"
 }
