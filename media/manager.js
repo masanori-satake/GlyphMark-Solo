@@ -2,7 +2,7 @@
 
 // GlyphMark mark-assignment form.
 // One screen: the catalog of items as a list; each row may carry one glyph.
-// Rows without a glyph do nothing. Saving writes glyphMark.marks.
+// Rows without a glyph do nothing. Saving writes glyphmark.marks.
 
 const vscode = acquireVsCodeApi();
 
