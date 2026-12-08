@@ -1,6 +1,6 @@
 # GlyphMark-Solo
 
-[![Version](https://img.shields.io/badge/version-v1.2.0-blue.svg)](package.json)
+[![Version](https://img.shields.io/badge/version-v1.2.1-blue.svg)](package.json)
 [![Visual Studio Marketplace](https://vsmarketplacebadges.dev/version/masanori-satake.glyphmark-solo.svg?label=Marketplace&color=blue)](https://marketplace.visualstudio.com/items?itemName=masanori-satake.glyphmark-solo)
 [![Open VSX](https://img.shields.io/open-vsx/v/masanori-satake/glyphmark-solo?label=Open%20VSX)](https://open-vsx.org/extension/masanori-satake/glyphmark-solo)
 [![GitHub release (latest by date)](https://img.shields.io/github/v/release/masanori-satake/GlyphMark-Solo)](https://github.com/masanori-satake/GlyphMark-Solo/releases)
@@ -17,6 +17,8 @@
 **GlyphMark-Solo** — your own glyphs on the files and folders you hunt for.
 
 The Explorer tree shows file types, but not what *you* are looking for. GlyphMark-Solo lets you assign a glyph — a mark you choose yourself, like a stamp on a map — to a catalog of items. Matching files and folders then carry that glyph next to their name, so what you hunt for floats up by glyph alone, without searching.
+
+![Glyphs in the Explorer tree, next to Git's M badge](images/explorer-glyphs.png)
 
 ---
 
@@ -185,6 +187,8 @@ npm run package      # build the VSIX (runs the version check first)
 **GlyphMark-Solo** — 探したいファイルとフォルダに、自分のグリフを。
 
 エクスプローラのツリーはファイルの形式は教えてくれますが、**自分が探しているもの** は教えてくれません。GlyphMark-Solo は、項目カタログに自分で選んだグリフ（地図に打つスタンプのようなマーク）を割り当てる拡張です。該当するファイルとフォルダの名前の横にそのグリフが付くので、探し物が検索するまでもなくグリフだけで浮かび上がります。
+
+![エクスプローラーのツリーに付いたグリフ。GitのMバッジと並んで見えます](images/explorer-glyphs.png)
 
 ---
 
