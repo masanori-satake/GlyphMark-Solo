@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.2.1] - 2026-12-09
+
+### English
+
+- Added a screenshot of glyphs in the Explorer tree to the README.
+
+### 日本語
+
+- エクスプローラーのツリーにグリフが付いた画面のスクリーンショットをREADMEに追加しました。
+
 ## [1.2.0] - 2026-12-08
 
 ### English
