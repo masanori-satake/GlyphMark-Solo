@@ -277,4 +277,3 @@ test('daysAgo (via evidence): same time, exact day, multiple days, future time, 
   assert.equal(daysViaEvidence(NOW - 0.5 * DAY), 1);
   assert.equal(daysViaEvidence(NOW - 0.9 * DAY), 1);
 });
-
