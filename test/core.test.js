@@ -252,3 +252,28 @@ test('aggregateFolders picks highest-priority mark and counts per folder', () =>
   const tip = core.folderTooltip(docs, 'ja');
   assert.match(tip, /配下に 2 件/);
 });
+
+test('daysAgo (via evidence): same time, exact day, multiple days, future time, sub-day diff', () => {
+  const daysViaEvidence = (ms, now = NOW) => {
+    const ctx = ctxFor({ stats: { firstAt: ms, lastAt: ms, times: [ms], lastAuthorName: 'A', lastAuthorEmail: 'a@x' } });
+    const ev = core.evidence({ item: 'createdRecent', glyph: '✨', days: 30 }, ctx, now, 'en');
+    const m = /^created (\d+)d ago$/.exec(ev);
+    assert.ok(m, `unexpected evidence: ${ev}`);
+    return Number(m[1]);
+  };
+
+  // Same timestamp -> 0
+  assert.equal(daysViaEvidence(NOW), 0);
+  // Exactly 1 day ago -> 1
+  assert.equal(daysViaEvidence(NOW - DAY), 1);
+  // Several days ago
+  assert.equal(daysViaEvidence(NOW - 5 * DAY), 5);
+  assert.equal(daysViaEvidence(NOW - 30 * DAY), 30);
+  // Future timestamp -> clamped to 0
+  assert.equal(daysViaEvidence(NOW + 1), 0);
+  assert.equal(daysViaEvidence(NOW + 2 * DAY), 0);
+  // Less than 1 day difference (Math.round)
+  assert.equal(daysViaEvidence(NOW - 0.4 * DAY), 0);
+  assert.equal(daysViaEvidence(NOW - 0.5 * DAY), 1);
+  assert.equal(daysViaEvidence(NOW - 0.9 * DAY), 1);
+});

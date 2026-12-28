@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.2.2] - 2026-12-28
+
+### English
+
+- Added unit tests for `daysAgo` in `test/core.test.js` (exercised via `evidence`), covering same timestamp, exact 1 day, multiple days, future timestamps, and sub-day rounding.
+
+### 日本語
+
+- `test/core.test.js` に `daysAgo` の単体テスト（`evidence` 経由）を追加しました（同一時刻、ちょうど1日後、数日後、未来時刻、1日未満の丸め）。
+
 ## [1.2.1] - 2026-12-09
 
 ### English
